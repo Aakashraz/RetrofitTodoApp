@@ -8,9 +8,9 @@ object RetrofitInstance {
     val api: TodoApi by lazy {
         println("Building .................")
         Retrofit.Builder()
-            .baseUrl("https://jsonplaceholder.typicode.com")
-            .addConverterFactory(GsonConverterFactory.create())
+            .baseUrl("https://jsonplaceholder.typicode.com/")
+            .addConverterFactory(GsonConverterFactory.create())     // JSON to Todo
             .build()
-            .create(TodoApi::class.java)
+            .create(TodoApi::class.java)        // makes a working TodoApi
     }
 }
