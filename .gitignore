@@ -5,6 +5,7 @@
 /.idea/libraries
 /.idea/modules.xml
 /.idea/workspace.xml
+/.idea/tasks.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 /.idea/dictionaries/
@@ -12,6 +13,7 @@
 
 .DS_Store
 /build
+app/build/
 /captures
 .externalNativeBuild
 .cxx
