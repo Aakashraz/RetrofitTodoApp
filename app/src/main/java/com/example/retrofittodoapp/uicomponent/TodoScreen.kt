@@ -9,12 +9,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.example.retrofittodoapp.model.Todo
 
@@ -22,9 +24,9 @@ import com.example.retrofittodoapp.model.Todo
 
 @Composable
 fun TodoScreen(
-    todos: List<Todo>,
-    isLoading: Boolean,
-    onTodoChecked: (Todo, Boolean) -> Unit
+    todos: List<Todo>,                          // what to show
+    isLoading: Boolean,                         // show spinner?
+    onTodoChecked: (Todo, Boolean) -> Unit      // whom to tell on tap
 ) {
 
     Box(
@@ -50,10 +52,15 @@ fun TodoItem(todo: Todo, onCheckedChange: (Boolean) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp),
+            .padding(16.dp)
+        .toggleable(
+            value = todo.completed,
+            onValueChange = onCheckedChange,
+            role = Role.Checkbox
+        ),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(text = todo.title, modifier = Modifier.weight(1f))
-        Checkbox(checked = todo.completed, onCheckedChange = null)
+        Checkbox(checked = todo.completed, onCheckedChange = onCheckedChange)
     }
 }
