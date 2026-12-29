@@ -6,3 +6,10 @@ data class Todo(
     val title: String,
     val userId: Int
 )
+
+
+data class NewTodo(
+    val userId: Int,
+    val title: String,
+    val completed: Boolean
+)
